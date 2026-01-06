@@ -1,0 +1,787 @@
+@charset "utf-8";
+
+:root {
+	/* =========================
+	 Color
+  ========================= */
+	--font-color: #fff;
+	--main-color: #0d0d0d;
+	--sub-color: #ff35b8;
+
+	/* =========================
+	 Font
+  ========================= */
+	--fs-base: clamp(0.8rem, 2vw, 1.2rem);
+	--fs-h1: clamp(2rem, 6vw, 4rem);
+	--fs-h2: clamp(1rem, 4vw, 2.8rem);
+	--lh-base: 1.7;
+	--lh-heading: 1.2;
+	--fs-midasi: clamp(1.5rem, 3vw, 3rem);
+
+	/* =========================
+	 Space
+  ========================= */
+	--space-xs: 0.5rem;
+	--space-sm: 1rem;
+	--space-md: 2rem;
+	--space-lg: 4rem;
+	/* =========================
+	 Font Family
+  ========================= */
+	--font-base: 'Avenir', 'Helvetica Neue', 'Helvetica', 'Arial', 'ヒラギノ角ゴ Pro W3', 'Hiragino Kaku Gothic Pro', 'メイリオ', 'Meiryo', '游ゴシック', 'Yu Gothic', 'ＭＳ Ｐゴシック', sans-serif;
+
+	--font-mincho: 'ヒラギノ明朝 Pro W3', 'Hiragino Mincho Pro', '游明朝', 'Yu Mincho', 'ＭＳ Ｐ明朝', 'MS PMincho', serif;
+
+	--font-Dela: 'Dela Gothic One', sans-serif;
+
+}
+
+html {
+	white-space: normal;
+	/* 自動改行 */
+	scroll-behavior: smooth;
+	font-size: 100%;
+}
+
+
+
+/*=============================================*/
+/* ボディ */
+/*=============================================*/
+body {
+	font-family: var(--font-base);
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	overflow-x: hidden;
+	font-size: var(--fs-base);
+	line-height: 1.7;
+	letter-spacing: 0.05em;
+	color: var(--font-color);
+	background-color: var(--main-color);
+	text-align: center;
+}
+
+li {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+
+/* =========================
+   span デコレーション
+========================= */
+.underline {
+	border-bottom: 2px solid var(--sub-color);
+}
+
+.tape {
+	color: var(--font-color);
+	background-color: var(--sub-color);
+}
+
+main {
+	max-width: 90%;
+	margin: 3rem auto;
+	/* background-color: aqua; */
+}
+
+/* =========================
+   共通用ボックス
+========================= */
+
+.box-inner {
+	margin: 10rem auto;
+	border: 4px solid var(--sub-color);
+	border-radius: 10px;
+	box-shadow: 0 0 15px var(--sub-color);
+}
+
+h1 {
+	font-family: 'Dela Gothic One', sans-serif !important;
+	font-size: var(--fs-h1);
+	margin: 0 auto;
+	width: fit-content;
+	border-bottom: 2px solid var(--sub-color);
+}
+
+/* =========================
+   mainvisual
+========================= */
+
+.mainvisual {
+	width: 100%;
+	height: 100svh;
+	margin: 0 auto;
+	position: relative;
+	/* 子要素の基準点にする */
+	overflow: hidden;
+	/* はみ出し防止 */
+}
+
+.mainimg {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+
+}
+
+/* mainvisual 内のテキストに確実にフォントを適用 */
+.mainvisual .maintext,
+.mainvisual .maintext2,
+.mainvisual .maintext2 span,
+.date {
+	font-family: var(--font-Dela) !important;
+	padding: 3px;
+}
+
+.maintext {
+	white-space: nowrap;
+	position: absolute;
+	writing-mode: vertical-rl;
+	font-size: var(--fs-h2);
+	color: var(--font-color);
+	background-color: var(--sub-color);
+
+	top: 50%;
+	right: clamp(16px, 4vw, 48px);
+	transform: translateY(-50%);
+	z-index: 5;
+}
+
+
+.maintext2 {
+	white-space: nowrap;
+	text-align: left;
+	position: absolute;
+	writing-mode: vertical-rl;
+	font-size: var(--fs-h2);
+	color: var(--font-color);
+	top: 50%;
+	left: clamp(16px, 4vw, 48px);
+	transform: translateY(-50%);
+	z-index: 5;
+}
+
+
+.maintext2 span {
+	background-color: transparent;
+}
+
+/* =========================
+   アニメーション用追加
+========================= */
+/* maintextの背景色指定を上書き/削除するために透明化 */
+.bg {
+	background-color: transparent;
+}
+
+.bg-wrap {
+	position: relative;
+	display: inline-block;
+	/* 縦書きなので高さフィット */
+}
+
+.bg-wrap .inn {
+	position: relative;
+	z-index: 1;
+	/* テキスト色は親から継承されるが念のため */
+	color: var(--font-color);
+	display: block;
+	/* 縦書きの中でブロックとして扱う */
+	margin: 0 3px;
+}
+
+/* アニメーション要素（背景） */
+.bg-wrap.is-animated::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 98%;
+	height: 100%;
+	background-color: var(--sub-color);
+	/* サイトのメインカラー（ピンク）を使用 */
+	transform-origin: top;
+	/* 上から下へ */
+	animation: bg-vertical 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	z-index: -1;
+}
+
+@keyframes bg-vertical {
+	0% {
+		opacity: 0;
+		transform: scaleY(0) translateY(-10%);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scaleY(1) translateY(0);
+	}
+}
+
+/* 文字も追尾させるアニメーション */
+.bg-wrap .inn {
+	opacity: 0;
+	/* 最初は非表示 */
+}
+
+.bg-wrap.is-animated .inn {
+	animation: text-vertical 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes text-vertical {
+	0% {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.date {
+	font-size: var(--fs-h2);
+	white-space: nowrap;
+	position: absolute;
+	color: var(--font-color);
+	background-color: var(--sub-color);
+	bottom: 2%;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+}
+
+.title {
+	font-family: var(--font-Dela) !important;
+	z-index: 5;
+	/* width: clamp(250px, 40%, 600px); */
+	/* 画面幅に合わせて伸縮 */
+	bottom: 10rem;
+	/* 下から10%の位置 */
+	left: 50%;
+	transform: translateX(-50%) rotate(5deg);
+	/* 完全に中央に寄せる */
+	pointer-events: none;
+	/* 下の要素の操作を邪魔しない（必要なら） */
+	font-size: var(--fs-h1);
+	white-space: nowrap;
+	position: absolute;
+	color: var(--font-color);
+	background-color: var(--sub-color);
+	/* animation: titleBounce 1s ease-in-out; 削除：JSでトリガー */
+	opacity: 0;
+}
+
+.title.is-animated {
+	opacity: 1;
+	animation: titleBounce 1s ease-in-out forwards;
+}
+
+@keyframes titleBounce {
+	0% {
+		transform: translateX(-50%) scale(5) rotate(5deg);
+		opacity: 0;
+	}
+
+	60% {
+		transform: translateX(-50%) scale(0.95) rotate(-5deg);
+		opacity: 1;
+	}
+
+	80% {
+		transform: translateX(-50%) scale(1.05) rotate(-5deg);
+	}
+
+	100% {
+		transform: translateX(-50%) scale(1) rotate(5deg);
+	}
+}
+
+
+/* =========================
+   news
+========================= */
+.news-list {
+	margin: 4rem auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+}
+
+.news-list ul {
+	display: flex;
+	align-items: left;
+}
+
+.news-list li {
+	width: 90%;
+	max-width: 800px;
+	display: flex;
+	align-items: center;
+	padding: 1rem 0;
+	border-bottom: 1px solid #eee;
+	gap: var(--space-lg);
+}
+
+.news-list a {
+	color: inherit;
+	text-decoration: none;
+	transition: opacity .3s;
+}
+
+
+.news-list time {
+	background-color: var(--sub-color);
+	white-space: nowrap;
+	font-weight: bold;
+
+	width: 120px;
+	/* ← これが肝 */
+	flex-shrink: 0;
+	/* ← 潰れ防止 */
+	text-align: center;
+	/* 映画サイト感UP */
+
+}
+
+.news-list li:hover {
+	color: var(--font-color);
+	background-color: var(--sub-color);
+}
+
+@media (max-width: 768px) {
+	.news-list li {
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+}
+
+/* =========================
+   トレイラー
+========================= */
+.trailer {
+	margin: 4rem auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	position: relative;
+	/* 子要素の基準点 */
+}
+
+.video {
+	width: 100%;
+	max-width: 960px;
+	/* PCで広がりすぎ防止 */
+	margin: var(--space-lg) var(--space-sm);
+	aspect-ratio: 16 / 9;
+	position: relative;
+}
+
+.video iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.trailer-title {
+	position: absolute;
+	top: -0.5em;
+	/* 枠線の上に少し乗る位置 */
+	left: -0.3em;
+	/* 枠線の左に少し出る位置 */
+	white-space: nowrap;
+	/* 改行防止 */
+
+	transform: rotate(-15deg);
+
+	font-size: clamp(1.2rem, 3vw, 2.5rem);
+	font-family: var(--font-Dela);
+	width: fit-content;
+	padding: 0.2em 0.5em;
+	background-color: var(--sub-color);
+	color: var(--font-color);
+	z-index: 10;
+	box-shadow: 2px 2px 0 var(--main-color);
+	/* 少し浮き出る演出 */
+}
+
+
+/* .trailer-title.is-animated {
+	animation: titleMove 1s ease-in-out forwards;
+}
+
+@keyframes titleMove {
+	0% {
+		transform: translateX(-50%) scale(5) rotate(-10deg);
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateX(-50%) scale(1) rotate(-10deg);
+	}
+} */
+
+
+
+
+/* =========================
+   story
+========================= */
+.story-txt {
+	font-size: var(--fs-base);
+	font-weight: bold;
+	margin: var(--space-lg) auto;
+	text-align: center;
+	line-height: 3;
+	white-space: nowrap;
+}
+
+.size {
+	font-size: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.story br {
+	display: none;
+}
+
+@media (max-width: 768px) {
+	.story br {
+		display: block;
+	}
+
+	.story-txt {
+		line-height: 2;
+	}
+}
+
+/* =========================
+   コメント
+========================= */
+
+.text {
+	margin: var(--space-lg) auto;
+}
+
+.comment .actor {
+	font-size: var(--fs-midasi);
+	color: var(--sub-color);
+}
+
+.comment .desc {
+	width: 80%;
+	margin: 0 auto;
+	text-align: left;
+	line-height: 2;
+	display: flex;
+	align-items: center;
+
+}
+
+/* =========================
+   キャスト
+========================= */
+.cast-box {
+	margin: 4rem 3em;
+}
+
+h1 br {
+	width: fit-content;
+	;
+	display: none;
+}
+
+@media (max-width: 768px) {
+	h1 br {
+		line-height: 1;
+		display: block;
+	}
+}
+
+.casttxt span {
+	width: fit-content;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	border-bottom: 2px solid var(--sub-color);
+}
+
+.casttxt h3 {
+	font-size: var(--fs-midasi);
+	color: var(--sub-color);
+}
+
+
+.desc {
+	width: 90%;
+	margin: 0 auto;
+	padding-top: 20px;
+	text-align: left !important;
+	line-height: 2 !important;
+}
+
+
+@media (max-width: 768px) {
+	.cast-box {
+		display: flex;
+		flex-direction: column;
+		/* 縦並び */
+		gap: 2rem;
+	}
+
+	.cast-img {
+		width: 240px;
+		/* スマホでのサイズ調整 */
+	}
+}
+
+@media (max-width: 768px) {
+
+	.castflex,
+	.castflex-b {
+		flex-direction: column !important;
+		gap: 2rem;
+	}
+}
+
+.castflex {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 5rem;
+}
+
+.castflex-b {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: center;
+	gap: 3rem;
+}
+
+.castflex2 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.cast-img {
+	position: relative;
+	width: 320px;
+	/* PCでの固定幅 */
+	max-width: 100%;
+	/* はみ出し防止 */
+	aspect-ratio: 1 / 1;
+	flex-shrink: 0;
+	/* 縮小防止 */
+	margin: 0 auto;
+	/* 中央寄せ */
+}
+
+.cast-img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+	display: block;
+	border: 5px solid var(--sub-color);
+}
+
+.cast-img::before {
+	content: "";
+	position: absolute;
+	inset: -10%;
+	border-radius: 50%;
+	border: 2px solid var(--sub-color);
+	pointer-events: none;
+}
+
+.cast-img::after {
+	inset: -5%;
+	content: "";
+	z-index: 3;
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+
+	background:
+		/* 上 */
+		linear-gradient(to bottom,
+			var(--sub-color) 10%,
+			var(--sub-color) 10%,
+			transparent 10%) 50% 0 / 8px 100% no-repeat,
+
+		/* 下 */
+		linear-gradient(to top,
+			var(--sub-color) 10%,
+			var(--sub-color) 10%,
+			transparent 10%) 50% 100% / 8px 100% no-repeat,
+
+		/* 左 */
+		linear-gradient(to right,
+			var(--sub-color) 10%,
+			var(--sub-color) 10%,
+			transparent 10%) 0 50% / 100% 8px no-repeat,
+
+		/* 右 */
+		linear-gradient(to left,
+			var(--sub-color) 10%,
+			var(--sub-color) 10%,
+			transparent 10%) 100% 50% / 100% 8px no-repeat;
+}
+
+
+@keyframes scope-rotate {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cast-img::after {
+	animation: scope-rotate 25s linear infinite;
+}
+
+
+/* .cast img {
+	width: clamp(200px, 40%, 600px);
+	height: clamp(200px, 40%, 600px);
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow: 0 0 20px var(--sub-color);
+} */
+
+.plofile {
+	margin: 3em auto;
+}
+
+.plofile ul {
+	text-align: left;
+}
+
+.cast-tag {
+	line-height: 2;
+	color: var(--sub-color);
+}
+
+.cast-tag br {
+	display: none;
+}
+
+@media (max-width: 768px) {
+	.cast-tag br {
+		display: block;
+	}
+}
+
+/* =========================
+   タグ
+========================= */
+.tagu {
+	margin: 8rem 0;
+	color: var(--sub-color);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2rem;
+}
+
+.tagu h2 {
+	border: 2px solid var(--sub-color);
+	width: fit-content;
+	white-space: nowrap;
+	padding: 5px 30px;
+	border-radius: 40px;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 0 15px var(--sub-color);
+	z-index: 1;
+	animation: tagu-rotate 2s linear infinite;
+}
+
+.tagu h2::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--font-color);
+	/* ホバー時の色 */
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.4s ease;
+	z-index: 0;
+	border-radius: 40px;
+	overflow: hidden;
+}
+
+.tagu h2:hover::before {
+	transform: scaleX(1);
+	overflow: hidden;
+}
+
+.tagu span {
+	z-index: 2;
+	/* 文字 */
+	position: relative;
+	z-index: 2;
+	color: var(--sub-color);
+}
+
+
+
+
+@keyframes tagu-rotate {
+	0% {
+		box-shadow: 0 0 15px var(--sub-color);
+	}
+
+	50% {
+		box-shadow: 0 0 20px var(--font-color);
+	}
+
+	100% {
+		box-shadow: 0 0 15px var(--sub-color);
+	}
+}
+
+/* .tagu h2:hover {
+	color: var(--font-color);
+	background-color: var(--sub-color);
+	cursor: pointer;
+} */
+
+
+
+/* =========================
+   スコープ
+========================= */
+/* =========================
+   ふわっと表示�E�スクロールアニメーション�E�E
+========================= */
+.target {
+	opacity: 0;
+	transform: translateY(30px);
+	transition: opacity 1s, transform 1s;
+}
+
+.target.is-active {
+	opacity: 1;
+	transform: translateY(0);
+}
